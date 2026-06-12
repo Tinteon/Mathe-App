@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathe-App – Kopfrechen-Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>🧮 Mathe-App</h1>
+      <p class="subtitle">Trainiere dein Kopfrechnen!</p>
+    </header>
+
+    <!-- Startbildschirm -->
+    <section id="screen-start" class="screen active">
+      <h2>Was möchtest du üben?</h2>
+      <div class="option-group" id="operation-buttons">
+        <button class="option-btn" data-op="add">➕ Addition</button>
+        <button class="option-btn" data-op="sub">➖ Subtraktion</button>
+        <button class="option-btn" data-op="mul">✖️ Multiplikation</button>
+        <button class="option-btn" data-op="div">➗ Division</button>
+        <button class="option-btn" data-op="mix">🎲 Gemischt</button>
+      </div>
+
+      <h2>Schwierigkeit</h2>
+      <div class="option-group" id="difficulty-buttons">
+        <button class="option-btn difficulty selected" data-level="easy">Leicht<small>Zahlen bis 10</small></button>
+        <button class="option-btn difficulty" data-level="medium">Mittel<small>Zahlen bis 50</small></button>
+        <button class="option-btn difficulty" data-level="hard">Schwer<small>Zahlen bis 100</small></button>
+      </div>
+
+      <p class="hint">Wähle eine Rechenart, um zu starten.</p>
+      <p class="highscore" id="highscore-display"></p>
+    </section>
+
+    <!-- Quizbildschirm -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-status">
+        <span id="progress">Aufgabe 1 / 10</span>
+        <span id="score">⭐ 0 Punkte</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+
+      <div class="task-card">
+        <p id="task" class="task-text">3 + 4 = ?</p>
+        <form id="answer-form" autocomplete="off">
+          <input type="number" id="answer-input" inputmode="numeric" placeholder="Deine Antwort" required>
+          <button type="submit" class="primary-btn">Prüfen</button>
+        </form>
+        <p id="feedback" class="feedback"></p>
+      </div>
+
+      <button id="quit-btn" class="text-btn">Abbrechen</button>
+    </section>
+
+    <!-- Ergebnisbildschirm -->
+    <section id="screen-result" class="screen">
+      <h2 id="result-title">Geschafft! 🎉</h2>
+      <p id="result-summary" class="result-summary"></p>
+      <p id="result-message" class="result-message"></p>
+      <div class="option-group">
+        <button id="restart-btn" class="primary-btn">Nochmal spielen</button>
+        <button id="home-btn" class="text-btn">Zur Startseite</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
