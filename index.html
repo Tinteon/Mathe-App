@@ -11,10 +11,40 @@
     <header class="app-header">
       <h1>🧮 Mathe-App</h1>
       <p class="subtitle">Trainiere dein Kopfrechnen!</p>
+      <div id="user-bar" class="user-bar" hidden>
+        <span id="user-greeting"></span>
+        <button id="logout-btn" class="text-btn inline">Abmelden</button>
+      </div>
     </header>
 
+    <!-- Anmeldebildschirm -->
+    <section id="screen-auth" class="screen">
+      <div class="auth-tabs">
+        <button class="auth-tab selected" data-mode="login">Anmelden</button>
+        <button class="auth-tab" data-mode="register">Registrieren</button>
+      </div>
+
+      <form id="auth-form" autocomplete="off">
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="auth-name" maxlength="20" placeholder="Dein Name" required>
+        </label>
+        <label class="field">
+          <span>Passwort</span>
+          <input type="password" id="auth-password" placeholder="Passwort" required>
+        </label>
+        <p id="auth-error" class="auth-error"></p>
+        <button type="submit" id="auth-submit" class="primary-btn full">Anmelden</button>
+      </form>
+
+      <button id="guest-btn" class="text-btn">Ohne Anmeldung als Gast spielen</button>
+      <p class="hint small">Profile werden lokal in diesem Browser gespeichert.</p>
+    </section>
+
     <!-- Startbildschirm -->
-    <section id="screen-start" class="screen active">
+    <section id="screen-start" class="screen">
+      <div id="streak-banner" class="streak-banner"></div>
+
       <h2>Was möchtest du üben?</h2>
       <div class="option-group" id="operation-buttons">
         <button class="option-btn" data-op="add">➕ Addition</button>
@@ -22,13 +52,15 @@
         <button class="option-btn" data-op="mul">✖️ Multiplikation</button>
         <button class="option-btn" data-op="div">➗ Division</button>
         <button class="option-btn" data-op="mix">🎲 Gemischt</button>
+        <button class="option-btn" data-op="fractions">½ Brüche</button>
+        <button class="option-btn" data-op="formulas">📐 Formeln</button>
       </div>
 
       <h2>Schwierigkeit</h2>
       <div class="option-group" id="difficulty-buttons">
-        <button class="option-btn difficulty selected" data-level="easy">Leicht<small>Zahlen bis 10</small></button>
-        <button class="option-btn difficulty" data-level="medium">Mittel<small>Zahlen bis 50</small></button>
-        <button class="option-btn difficulty" data-level="hard">Schwer<small>Zahlen bis 100</small></button>
+        <button class="option-btn difficulty selected" data-level="easy">Leicht<small>Kleine Zahlen</small></button>
+        <button class="option-btn difficulty" data-level="medium">Mittel<small>Mittlere Zahlen</small></button>
+        <button class="option-btn difficulty" data-level="hard">Schwer<small>Große Zahlen</small></button>
       </div>
 
       <p class="hint">Wähle eine Rechenart, um zu starten.</p>
@@ -45,10 +77,16 @@
 
       <div class="task-card">
         <p id="task" class="task-text">3 + 4 = ?</p>
+
+        <!-- Eingabe-Modus -->
         <form id="answer-form" autocomplete="off">
           <input type="number" id="answer-input" inputmode="numeric" placeholder="Deine Antwort" required>
           <button type="submit" class="primary-btn">Prüfen</button>
         </form>
+
+        <!-- Multiple-Choice-Modus -->
+        <div id="choice-grid" class="choice-grid" hidden></div>
+
         <p id="feedback" class="feedback"></p>
       </div>
 
@@ -60,6 +98,7 @@
       <h2 id="result-title">Geschafft! 🎉</h2>
       <p id="result-summary" class="result-summary"></p>
       <p id="result-message" class="result-message"></p>
+      <p id="result-streak" class="result-streak"></p>
       <div class="option-group">
         <button id="restart-btn" class="primary-btn">Nochmal spielen</button>
         <button id="home-btn" class="text-btn">Zur Startseite</button>
